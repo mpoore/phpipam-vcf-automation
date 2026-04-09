@@ -158,9 +158,9 @@ def allocate_in_range(rangeId, resource, allocation, context, endpoint, baseUri,
 def rollback(allocationResult, baseUri, token, cert):
     # Rollback all allocations
     for allocation in reversed(allocationResult):
-        ipAddresses = allocation.get("ipAddresses", None)
-        for ipAddress in ipAddresses:
-          rollbackUri = f'{baseUri}/addresses/{allocation.get("id")}/'
-          requests.delete(rollbackUri, headers=token, verify=cert)
+        rangeId = allocation.get("ipRangeId", "")
+        for ipAddress in allocation.get("ipAddresses", []):
+            rollbackUri = f'{baseUri}/addresses/{ipAddress}/{rangeId}/'
+            requests.delete(rollbackUri, headers=token, verify=cert)
 
     return
