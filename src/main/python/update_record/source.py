@@ -98,7 +98,7 @@ def update(resource, inputs, updateRecord, baseUri, token, cert):
     # Get address entry
     logging.info(f"searching phpIPAM for IP address entry {ipAddr} and name {resourceName}")
     try:
-        queryFilter = f'filter_by=hostname&filter_value={resourceName}&filter_match=partial'
+        queryFilter = f'filter_by=hostname&filter_value={resourceName}&filter_match=full'
         searchReq = requests.get(f'{searchUri}?{queryFilter}', headers=token, verify=cert)
         searchRes = searchReq.json()
         addressRecord = searchRes["data"][0]

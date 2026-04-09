@@ -98,7 +98,15 @@ def deallocate(resource, deallocation, baseUri, token, cert):
 
     # Execute request
     deallocateUri = f'{baseUri}/addresses/{ipAddr}/{rangeId}/'
-    requests.delete(deallocateUri, headers=token, verify=cert)
+    deallocateReq = requests.delete(deallocateUri, headers=token, verify=cert)
+
+    try:
+        deallocateRes = deallocateReq.json()
+        if not deallocateRes.get("success"):
+            logging.warning(f"phpIPAM non-success for DELETE {ipAddr}: {deallocateRes.get('message', deallocateReq.text)}")
+    except Exception:
+        if not deallocateReq.ok:
+            logging.warning(f"phpIPAM DELETE {ipAddr} returned HTTP {deallocateReq.status_code}")
 
     return {
         "ipDeallocationId": deallocation["id"],
